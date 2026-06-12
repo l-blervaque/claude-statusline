@@ -5,8 +5,8 @@ A custom [status line](https://docs.claude.com/en/docs/claude-code/statusline) f
 effort gauge, flat git segment, and a right-aligned context/clock block.
 
 ```
- 󰭆  Opus 4.8 ▰▰▰▱▱ ▶   docs/usage-scenarios ?6              󱞏 62%   09:46
-└──── model block ────┘   └──── git (flat) ────┘            └─ ctx ─┘ └ clock ┘
+ 󰭆  Opus 4.8 ▰▰▰▱▱ ▶   docs/usage-scenarios ?6         18%   󱞏 62%   09:46
+└──── model block ────┘   └──── git (flat) ────┘      └ 5h ┘ └─ctx─┘ └ clock ┘
 ```
 
 ## Features
@@ -21,6 +21,8 @@ effort gauge, flat git segment, and a right-aligned context/clock block.
   Read from the stdin JSON (`.effort.level`), falling back to `effortLevel` in `settings.json`.
 - **Git segment** — flat, colored text: git logo + branch, plus per-state counts
   (`+N` staged, `!N` modified, `?N` untracked, `⇡N`/`⇣N` ahead/behind), each color-coded.
+- **5h usage quota** — `rate_limits.five_hour.used_percentage`, color-coded
+  green → yellow (≥50%) → red (≥75%).
 - **Context + clock** — right-aligned; context % turns green → yellow (≥50%) → red (≥75%);
   clock shows the transcript's last-activity time.
 - **Adaptive right-alignment** — measures the live terminal width by walking the process
@@ -45,7 +47,7 @@ brew install --cask font-jetbrains-mono-nerd-font
 Then set it as your terminal font (Ghostty / iTerm / Terminal / VS Code, etc.).
 
 Glyphs used (codepoints): model `U+F0B46`, git logo `U+F113`, branch `U+E725`,
-powerline cap `U+E0B0`, thin chevron `U+E0B1`, context `U+F178F`, clock `U+F017`.
+powerline cap `U+E0B0`, thin chevron `U+E0B1`, usage `U+F252`, context `U+F178F`, clock `U+F017`.
 
 ### 2. `jq`
 
@@ -107,3 +109,4 @@ Fields read from the stdin payload (Claude Code statusLine protocol):
 | `workspace.current_dir` / `cwd` | Directory for `git status` |
 | `transcript_path` | mtime → last-activity clock |
 | `context_window.used_percentage` | Context gauge + color thresholds |
+| `rate_limits.five_hour.used_percentage` | 5h usage quota + color thresholds |

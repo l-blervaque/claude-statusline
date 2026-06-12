@@ -28,6 +28,7 @@ GIT=$'\xef\x84\x93'     #  git logo                U+F113
 GBR=$'\xee\x9c\xa5'     #  branch                  U+E725
 CLK=$'\xef\x80\x97'     #  clock                   U+F017
 GAUGE=$'\xf3\xb1\x9e\x8f'   # 󱞏 context gauge          U+F178F
+HG=$'\xef\x89\x92'      #  usage / 5h quota        U+F252
 
 # ── Extract fields ───────────────────────────────────────────────────────────
 model_name=$(echo "$input" | jq -r '.model.display_name // empty')
@@ -35,6 +36,7 @@ effort=$(echo "$input" | jq -r '.effort.level // empty')
 cwd=$(echo "$input" | jq -r '.workspace.current_dir // .cwd // empty')
 transcript=$(echo "$input" | jq -r '.transcript_path // empty')
 used_pct=$(echo "$input" | jq -r '.context_window.used_percentage // empty')
+usage_5h=$(echo "$input" | jq -r '.rate_limits.five_hour.used_percentage // empty')
 
 if [ -z "$effort" ] && [ -f "$HOME/.claude/settings.json" ]; then
   effort=$(jq -r '.effortLevel // empty' "$HOME/.claude/settings.json" 2>/dev/null)
@@ -125,8 +127,21 @@ if [ -n "$branch" ]; then
   left_plain+="$glabel_plain"
 fi
 
-# ── Right: ctx + last activity ───────────────────────────────────────────────
+# ── Right: usage (5h quota) + ctx + last activity ────────────────────────────
 right="" ; right_plain=""
+
+if [ -n "$usage_5h" ]; then
+  u_int=$(printf "%.0f" "$usage_5h" 2>/dev/null)
+  if [ -n "$u_int" ]; then
+    if   [ "$u_int" -ge 75 ]; then u_color=$'\033[38;5;203m'   # red
+    elif [ "$u_int" -ge 50 ]; then u_color=$'\033[38;5;220m'   # yellow
+    else                           u_color=$'\033[38;5;114m'   # green
+    fi
+    u_str="${HG} ${u_int}%"
+    right+="${u_color}${u_str}${reset}  "
+    right_plain+="${u_str}  "
+  fi
+fi
 
 if [ -n "$used_pct" ]; then
   pct_int=$(printf "%.0f" "$used_pct" 2>/dev/null)
