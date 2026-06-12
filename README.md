@@ -5,8 +5,8 @@ A custom [status line](https://docs.claude.com/en/docs/claude-code/statusline) f
 effort gauge, flat git segment, and a right-aligned context/clock block.
 
 ```
- 󰭆  Opus 4.8 ▰▰▰▱▱ ▶   docs/usage-scenarios ?6         18%   󱞏 62%   09:46
-└──── model block ────┘   └──── git (flat) ────┘      └ 5h ┘ └─ctx─┘ └ clock ┘
+ 󰭆  Opus 4.8 ▰▰▰▱▱ ▶   docs/usage-scenarios ?6        18%  󱞏 62%   09:46
+└──── model block ────┘   └──── git (flat) ────┘      └ 5h ┘└─ctx─┘ └ clock ┘
 ```
 
 ## Features
@@ -47,7 +47,7 @@ brew install --cask font-jetbrains-mono-nerd-font
 Then set it as your terminal font (Ghostty / iTerm / Terminal / VS Code, etc.).
 
 Glyphs used (codepoints): model `U+F0B46`, git logo `U+F113`, branch `U+E725`,
-powerline cap `U+E0B0`, thin chevron `U+E0B1`, usage `U+F252`, context `U+F178F`, clock `U+F017`.
+powerline cap `U+E0B0`, thin chevrons `U+E0B1`/`U+E0B3`, usage `U+F252`, context `U+F178F`, clock `U+F017`.
 
 ### 2. `jq`
 

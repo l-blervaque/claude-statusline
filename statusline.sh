@@ -23,6 +23,7 @@ dim=$'\033[2m'
 # ── Nerd Font glyphs (hex-escaped UTF-8, immune to copy/paste loss) ─────────
 PL=$'\xee\x82\xb0'      #  powerline right arrow   U+E0B0
 THIN=$'\xee\x82\xb1'    #  thin powerline chevron  U+E0B1
+THINL=$'\xee\x82\xb3'   #  thin chevron (left)     U+E0B3
 MDL=$'\xf3\xb0\xad\x86'  # 󰭆 model icon             U+F0B46
 GIT=$'\xef\x84\x93'     #  git logo                U+F113
 GBR=$'\xee\x9c\xa5'     #  branch                  U+E725
@@ -55,7 +56,8 @@ seg1=$'\033[48;2;'${SEG1_RGB}$'m\033[38;5;'${SEG1_FG}$'m'
 # closing cap: filled arrow in the block's color, then back to default bg
 seg1_cap=$reset$'\033[38;2;'${SEG1_RGB}$'m'${PL}$reset
 git_c=$'\033[38;5;'${GIT_FG}$'m'
-sep=$'\033[38;5;'${SEP_FG}$'m'"${THIN} "$reset   # dim thin chevron
+sep=$'\033[38;5;'${SEP_FG}$'m'"${THIN} "$reset    # dim thin chevron (right)
+sepl=$'\033[38;5;'${SEP_FG}$'m'"${THINL} "$reset  # dim thin chevron (left)
 
 # ── Effort → battery-style gauge (5 slots) ───────────────────────────────────
 effort_gauge=""
@@ -138,8 +140,8 @@ if [ -n "$usage_5h" ]; then
     else                           u_color=$'\033[38;5;114m'   # green
     fi
     u_str="${HG} ${u_int}%"
-    right+="${u_color}${u_str}${reset}  "
-    right_plain+="${u_str}  "
+    right+="${u_color}${u_str}${reset}"
+    right_plain+="${u_str}"
   fi
 fi
 
@@ -151,12 +153,14 @@ if [ -n "$used_pct" ]; then
     else                             ctx_color=$'\033[38;5;114m'   # green
     fi
     ctx_str="${GAUGE} ${pct_int}%"
-    right+="${ctx_color}${ctx_str}${reset}  "
-    right_plain+="${ctx_str}  "
+    [ -n "$right" ] && { right+=" $sepl"; right_plain+=" ${THINL} "; }
+    right+="${ctx_color}${ctx_str}${reset}"
+    right_plain+="${ctx_str}"
   fi
 fi
 
 time_str="${CLK} $last_activity"
+[ -n "$right" ] && { right+=" $sepl"; right_plain+=" ${THINL} "; }
 right+=$'\033[38;5;110m'"${time_str}${reset}"   # soft blue
 right_plain+="$time_str"
 
